@@ -167,6 +167,8 @@ section[id], article[id], .service-card { scroll-margin-top: 20px; }
   font-size: clamp(0.75rem, 1.2vw, 0.96rem);
 }
 
+.hamburger, .mobile-nav { display: none; }
+
 .hero {
   position: relative;
   isolation: isolate;
@@ -752,18 +754,18 @@ html.privacy-dialog-open {
 .privacy-dialog-body h3 { margin: 1.25rem 0 .4rem; font-size: 1.06rem; }
 .privacy-dialog-body a { overflow-wrap: anywhere; }
 
+.hero { --hero-poster: url("assets/hero-geomethodos-poster.webp"); }
+
+.project-cta { --project-photo: url("assets/cta-geomethodos.webp"); }
+
+.services-grid {
+  --photo-fertirrigacao: url("assets/monitoramento-pocos-fertirrigacao.webp");
+  --photo-laudos: url("assets/laudos-geologicos-geotecnicos.webp");
+  --photo-recursos: url("assets/recursos-hidricos.webp");
+  --photo-areas: url("assets/gerenciamento-areas-contaminadas.webp");
+}
+
 @media (width > 860px) {
-  .hero { --hero-poster: url("assets/hero-geomethodos-poster.webp"); }
-
-  .project-cta { --project-photo: url("assets/cta-geomethodos.webp"); }
-
-  .services-grid {
-    --photo-fertirrigacao: url("assets/monitoramento-pocos-fertirrigacao.webp");
-    --photo-laudos: url("assets/laudos-geologicos-geotecnicos.webp");
-    --photo-recursos: url("assets/recursos-hidricos.webp");
-    --photo-areas: url("assets/gerenciamento-areas-contaminadas.webp");
-  }
-
   .credential-mobile { display: none; }
   .credential:first-of-type p { margin-inline-end: -8px; }
 
@@ -799,38 +801,96 @@ html.privacy-dialog-open {
 }
 
 @media (max-width: 860px) {
-  .hero-video { display: none; }
-
   .credential-desktop { display: none; }
   .credential:first-of-type::before { inset-block: 2%; }
 
-  .header-inner { flex-wrap: wrap; }
-  .header-contact { margin-left: auto; }
-  .menu-toggle {
-    order: 2;
-    min-height: 36px;
-    padding: 0 10px;
-    border: 1px solid rgb(255 255 255 / 54%);
-    border-radius: 7px;
-    color: var(--white);
+  /* Header e painel mobile da LP institucional AFLOR. */
+  :root {
+    --mobile-header-height: 64px;
+    scroll-padding-top: var(--mobile-header-height);
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--mobile-header-height);
+    margin-bottom: calc(-1 * var(--mobile-header-height));
+    padding: 0;
     background: var(--petrol-deep);
-    font-size: 0.83rem;
-    font-weight: 650;
+    border-bottom: 1px solid rgb(235 169 110 / 23%);
+  }
+
+  .skip-link { z-index: 120; }
+  .header-inner { height: 100%; gap: 1.5rem; }
+  .site-header .brand { display: flex; align-items: center; flex: none; }
+  .site-header .brand-logo { display: block; width: auto; height: 56px; transform: translateX(-4.4%); }
+  .site-header .brand-name, .site-header .brand-caption, .main-nav, .site-header .header-contact { display: none; }
+
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    margin-left: auto;
+    padding: 4px;
+    background: none;
+    border: none;
     cursor: pointer;
   }
 
-  .main-nav {
-    order: 3;
-    flex: 1 1 100%;
-    justify-content: flex-start;
-    min-height: 51px;
-    padding: 9px 14px;
-    border: 1px solid rgb(235 169 110 / 40%);
-    border-radius: 8px;
-    background: var(--petrol-deep);
+  .hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: var(--white);
+    border-radius: 2px;
+    transition: transform 0.22s ease, opacity 0.22s ease;
+    transform-origin: center;
   }
 
-  .menu-toggle[aria-expanded="false"]:not([hidden]) + .main-nav { display: none; }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-nav {
+    --focus: var(--copper-light);
+    position: fixed;
+    top: var(--mobile-header-height);
+    inset-inline: 0;
+    z-index: 110;
+    flex-direction: column;
+    gap: 0;
+    background-color: var(--petrol);
+    border: 1px solid rgb(235 169 110 / 35%);
+    padding: 1rem var(--gutter) 1.5rem;
+    max-height: calc(100vh - var(--mobile-header-height));
+    overflow-y: auto;
+  }
+
+  .mobile-nav.open { display: flex; }
+
+  .mobile-nav a {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgb(251 248 244 / 19%);
+    text-decoration: none;
+    transition: color 0.18s ease;
+  }
+
+  .mobile-nav a:last-child { border-bottom: none; }
+  .mobile-nav a:hover, .mobile-nav a:focus-visible { color: var(--copper-light); }
+  .mobile-nav a.mobile-nav-cta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    color: var(--copper-light);
+  }
 }
 
 @media (max-width: 767px) {
@@ -850,10 +910,7 @@ html.privacy-dialog-open {
 }
 
 @media (max-width: 535px) {
-  .site-header { position: relative; background: var(--petrol-deep); }
-  .header-inner { gap: 10px; }
-  .header-contact { min-height: 36px; }
-  .main-nav { flex-wrap: wrap; }
+  .site-header { margin-bottom: 0; }
   .hero-inner { padding-top: 34px; }
   .credentials-grid { grid-template-columns: minmax(0, 1fr); }
   .credentials h2 { grid-column: auto; }

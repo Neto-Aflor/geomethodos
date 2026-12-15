@@ -1,38 +1,59 @@
-const menuToggle = document.querySelector(".menu-toggle");
+const hamburger = document.querySelector("#hamburger");
+const header = document.querySelector(".site-header");
 const mobileLayout = window.matchMedia("(max-width: 860px)");
-const navigation = document.querySelector("#menu-principal");
 const serviceSelect = document.querySelector("#servico");
 
-function syncNavigation() {
-  menuToggle.hidden = !mobileLayout.matches;
-  menuToggle.setAttribute("aria-expanded", "false");
+// O painel mobile institucional AFLOR reutiliza os destinos já definidos no header.
+function buildMobileNav() {
+  const nav = document.createElement("nav");
+  nav.className = "mobile-nav";
+  nav.id = "mobile-nav";
+  nav.setAttribute("aria-label", "Menu mobile");
+
+  for (const link of header.querySelectorAll("#menu-principal a")) {
+    nav.appendChild(link.cloneNode(true));
+  }
+  const contact = header.querySelector(".header-contact").cloneNode(true);
+  contact.className = "mobile-nav-cta";
+  nav.appendChild(contact);
+
+  header.insertAdjacentElement("afterend", nav);
+  return nav;
 }
 
-syncNavigation();
-mobileLayout.addEventListener("change", syncNavigation);
+const mobileNav = buildMobileNav();
 
-menuToggle.addEventListener("click", () => {
-  const wasOpen = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!wasOpen));
+function toggleMenu(forceClose = false) {
+  const shouldOpen = !forceClose && !mobileNav.classList.contains("open");
+  mobileNav.classList.toggle("open", shouldOpen);
+  hamburger.classList.toggle("open", shouldOpen);
+  hamburger.setAttribute("aria-expanded", String(shouldOpen));
+  hamburger.setAttribute("aria-label", shouldOpen ? "Fechar menu" : "Abrir menu");
+}
+
+hamburger.addEventListener("click", () => toggleMenu());
+mobileLayout.addEventListener("change", () => toggleMenu(true));
+header.querySelector(".brand").addEventListener("click", () => {
+  if (mobileLayout.matches) window.scrollTo(0, 0);
 });
 
-navigation.addEventListener("click", (event) => {
-  const link = event.target.closest("a");
-  if (!link || !mobileLayout.matches) return;
+document.addEventListener("click", (event) => {
+  if (!mobileNav.classList.contains("open") || hamburger.contains(event.target)) return;
+  const link = event.target.closest(".mobile-nav a");
+  if (mobileNav.contains(event.target) && !link) return;
+  toggleMenu(true);
 
-  menuToggle.setAttribute("aria-expanded", "false");
-
-  const destination = document.getElementById(link.hash.slice(1));
+  const destination = link?.hash && document.getElementById(link.hash.slice(1));
   if (destination) {
     destination.setAttribute("tabindex", "-1");
     destination.focus({ preventScroll: true });
   }
 });
 
-document.querySelector(".header-inner").addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.focus();
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && mobileNav.classList.contains("open")) {
+    toggleMenu(true);
+    hamburger.focus();
   }
 });
 

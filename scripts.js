@@ -3,6 +3,40 @@ const header = document.querySelector(".site-header");
 const mobileLayout = window.matchMedia("(max-width: 860px)");
 const serviceSelect = document.querySelector("#servico");
 
+const heroVideo = document.querySelector(".hero-video");
+const heroVideoToggle = document.querySelector(".hero-video-toggle");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function syncHeroVideoToggle() {
+  const playing = !heroVideo.paused && !heroVideo.ended;
+  heroVideoToggle.hidden = reducedMotion.matches || !!heroVideo.error || heroVideo.readyState < HTMLMediaElement.HAVE_METADATA;
+  heroVideoToggle.toggleAttribute("data-playing", playing);
+  const label = playing ? "Pausar vídeo institucional" : "Reproduzir vídeo institucional";
+  heroVideoToggle.setAttribute("aria-label", label);
+  heroVideoToggle.title = label;
+}
+
+heroVideoToggle.addEventListener("click", () => {
+  if (heroVideoToggle.hidden) return;
+  if (heroVideo.paused || heroVideo.ended) {
+    heroVideo.play().catch(syncHeroVideoToggle);
+  } else {
+    heroVideo.pause();
+  }
+});
+
+for (const event of ["loadedmetadata", "play", "pause", "ended", "emptied", "error"]) {
+  heroVideo.addEventListener(event, syncHeroVideoToggle);
+}
+
+function respectHeroMotionPreference() {
+  if (reducedMotion.matches) heroVideo.pause();
+  syncHeroVideoToggle();
+}
+
+reducedMotion.addEventListener("change", respectHeroMotionPreference);
+respectHeroMotionPreference();
+
 // O painel mobile institucional AFLOR reutiliza os destinos já definidos no header.
 function buildMobileNav() {
   const nav = document.createElement("nav");

@@ -1,7 +1,6 @@
 const hamburger = document.querySelector("#hamburger");
 const header = document.querySelector(".site-header");
 const mobileLayout = window.matchMedia("(max-width: 860px)");
-const serviceSelect = document.querySelector("#servico");
 
 const heroVideo = document.querySelector(".hero-video");
 const heroVideoToggle = document.querySelector(".hero-video-toggle");
@@ -89,13 +88,6 @@ document.addEventListener("keydown", (event) => {
     toggleMenu(true);
     hamburger.focus();
   }
-});
-
-document.querySelectorAll(".service-card").forEach((card) => {
-  card.addEventListener("click", () => {
-    serviceSelect.value = card.dataset.service;
-    serviceSelect.dispatchEvent(new Event("change", { bubbles: true }));
-  });
 });
 
 const contactForm = document.querySelector("#formulario-contato");

@@ -25,7 +25,7 @@ h1, h2, h3, p, ul { margin: 0; }
 a { color: inherit; }
 em { color: var(--copper); font-style: normal; }
 button, input, select, textarea { font: inherit; }
-section[id], article[id], .service-card { scroll-margin-top: 20px; }
+section[id], article[id] { scroll-margin-top: 20px; }
 
 :focus-visible {
   outline: 2px solid var(--focus);
@@ -407,7 +407,6 @@ section[id], article[id], .service-card { scroll-margin-top: 20px; }
   border-radius: var(--radius);
   color: var(--white);
   background: var(--card-tone, var(--petrol));
-  text-decoration: none;
 }
 
 .service-card::before {
@@ -441,19 +440,10 @@ section[id], article[id], .service-card { scroll-margin-top: 20px; }
   --card-tone: linear-gradient(147deg, #7d6657, #5e6962 50%, #4b4236);
 }
 
-.service-icon {
-  display: grid;
-  place-items: center;
-  width: clamp(42px, 4.8vw, 62px);
-  height: clamp(35px, 4vw, 54px);
-  margin-bottom: 0.5em;
-  border: 1.5px solid var(--copper-light);
-  border-radius: 8px;
-  color: var(--copper-light);
-  background: rgb(11 36 39 / 60%);
+.service-copy {
+  /* Preserva a altura intrínseca dos cards e deixa essa área livre para a foto. */
+  padding-block-start: calc(clamp(35px, 4vw, 54px) + 0.5em);
 }
-
-.service-icon .icon { width: 57%; height: 70%; }
 
 .service-copy h3 {
   font-size: clamp(1.16rem, 2.12vw, 1.88rem);
@@ -468,22 +458,6 @@ section[id], article[id], .service-card { scroll-margin-top: 20px; }
   font-size: clamp(0.84rem, 1.3vw, 1.05rem);
   line-height: 1.22;
   text-wrap: pretty;
-}
-
-.service-arrow {
-  position: absolute;
-  right: clamp(19px, 2.45vw, 34px);
-  bottom: clamp(19px, 2.55vw, 34px);
-  width: clamp(22px, 2.65vw, 35px);
-  height: auto;
-  aspect-ratio: 1;
-  color: var(--copper-light);
-  transition: transform 160ms ease, color 160ms ease;
-}
-
-.service-card:hover .service-arrow, .service-card:focus-visible .service-arrow {
-  transform: translateX(4px);
-  color: #ffdbb7;
 }
 
 .clients {
@@ -946,6 +920,7 @@ html.privacy-dialog-open {
   .client-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .client-list li:nth-child(n) { border-left-color: #c9beb3; }
   .client-list li:nth-child(3n + 1) { border-left-color: transparent; }
+  .client-list .client-usm { display: none; }
   .contact-form { grid-template-columns: minmax(0, 1fr); }
 }
 

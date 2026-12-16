@@ -397,8 +397,19 @@ section[id], article[id] { scroll-margin-top: 20px; }
 
 .services-action {
   margin-top: clamp(20px, 2.5vw, 36px);
-  text-align: center;
+  margin-inline: -0.45vw;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 28px);
 }
+
+.services-action p {
+  color: var(--muted);
+  font-size: clamp(0.96rem, 1.2vw, 1.08rem);
+  line-height: 1.4;
+}
+
+.services-action .button { order: -1; flex: none; }
 
 .service-card {
   position: relative;
@@ -796,6 +807,9 @@ html.privacy-dialog-open {
 }
 
 @media (max-width: 860px) {
+  .services-action { flex-direction: column; gap: 12px; text-align: center; }
+  .services-action .button { order: 0; }
+
   .credential-desktop { display: none; }
   .credential:first-of-type::before { inset-block: 2%; }
 

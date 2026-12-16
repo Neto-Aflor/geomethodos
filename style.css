@@ -395,6 +395,11 @@ section[id], article[id] { scroll-margin-top: 20px; }
   margin-inline: -0.45vw;
 }
 
+.services-action {
+  margin-top: clamp(20px, 2.5vw, 36px);
+  text-align: center;
+}
+
 .service-card {
   position: relative;
   isolation: isolate;
@@ -545,15 +550,6 @@ section[id], article[id] { scroll-margin-top: 20px; }
 }
 
 .privacy-note a:hover, .privacy-dialog-body a:hover { color: var(--copper-dark); }
-
-.button-contact {
-  margin-top: 1.4em;
-  border-color: #526d69;
-  color: var(--petrol);
-  background: transparent;
-}
-
-.button-contact:hover { background: #e3e8e1; }
 
 .contact-form {
   display: grid;

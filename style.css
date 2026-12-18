@@ -506,8 +506,6 @@ section[id], article[id] { scroll-margin-top: 20px; }
   width: min(100%, 175px);
   height: var(--client-logo-height);
   object-fit: contain;
-  filter: grayscale(1);
-  mix-blend-mode: multiply;
 }
 
 .project-cta {
@@ -643,7 +641,6 @@ section[id], article[id] { scroll-margin-top: 20px; }
   display: block;
   width: 100%;
   height: auto;
-  transform: translateX(-4.4%);
 }
 
 .footer-location p { margin-top: 0.5rem; }
@@ -767,7 +764,7 @@ html.privacy-dialog-open {
 .services-grid {
   --photo-fertirrigacao: url("assets/monitoramento-pocos-fertirrigacao.webp");
   --photo-laudos: url("assets/laudos-geologicos-geotecnicos.webp");
-  --photo-recursos: url("assets/recursos-hidricos.webp");
+  --photo-recursos: url("assets/captacao-agua-subterranea.webp");
   --photo-areas: url("assets/gerenciamento-areas-contaminadas.webp");
 }
 
@@ -796,8 +793,7 @@ html.privacy-dialog-open {
     left: 0;
     width: 100%;
     height: auto;
-    /* Compensa a margem transparente do PNG para alinhar o desenho. */
-    transform: translate(-4.4%, -47%);
+    transform: translateY(-50%);
   }
 
   .main-nav {
@@ -832,8 +828,8 @@ html.privacy-dialog-open {
 
   .skip-link { z-index: 120; }
   .header-inner { height: 100%; gap: 1.5rem; }
-  .site-header .brand { display: flex; align-items: center; flex: none; }
-  .site-header .brand-logo { display: block; width: auto; height: 56px; transform: translateX(-4.4%); }
+  .site-header .brand { display: flex; align-items: center; flex: 0 1 248px; min-width: 0; max-width: calc(100% - 60px); }
+  .site-header .brand-logo { display: block; width: 100%; height: auto; max-height: 54px; object-fit: contain; }
   .site-header .brand-name, .site-header .brand-caption, .main-nav, .site-header .header-contact { display: none; }
 
   .hamburger {
@@ -903,7 +899,7 @@ html.privacy-dialog-open {
 }
 
 @media (max-width: 767px) {
-  .hero-inner { padding-block: 115px 42px; }
+  .hero-inner { padding-block: 115px 50px; }
   .hero-break { display: none; }
   .hero h1 { max-width: 13ch; line-height: 1.03; }
   .hero p { max-width: 37ch; }
@@ -930,7 +926,7 @@ html.privacy-dialog-open {
   .client-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .client-list li:nth-child(n) { border-left-color: #c9beb3; }
   .client-list li:nth-child(3n + 1) { border-left-color: transparent; }
-  .client-list .client-usm { display: none; }
+  .client-list li:last-child { grid-column: 2; border-left-color: transparent; }
   .contact-form { grid-template-columns: minmax(0, 1fr); }
 }
 
